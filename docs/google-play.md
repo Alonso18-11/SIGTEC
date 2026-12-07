@@ -53,7 +53,7 @@ Google firma la app que llega a los celulares (Play App Signing); nosotros solo 
    - Público objetivo: mayores de 18 años (personal de una empresa).
    - Seguridad de los datos: sección 3.
    - Apps gubernamentales, financieras o de salud: no aplica.
-4. **Ficha de Play Store:** descripción breve y completa, ícono de 512 × 512, gráfico de funciones de 1024 × 500 y
+4. **Ficha de Play Store** (textos, ícono y gráfico listos en `docs/play-store/`): descripción breve y completa, ícono de 512 × 512, gráfico de funciones de 1024 × 500 y
    al menos 2 capturas de teléfono (en claro y oscuro). Las capturas se toman con `adb exec-out screencap -p`.
 5. **Prueba cerrada:** Pruebas › Prueba cerrada › crear pista, subir el `.aab`, agregar la lista de testers (correos de
    Gmail) y enviar a revisión. Cada tester acepta la invitación desde el enlace de inscripción y debe **quedarse**
@@ -73,7 +73,8 @@ terceros con fines publicitarios.
 | Información personal › Nombre | Sí, obligatorio | Funcionalidad de la app | Perfil del usuario y nombre de quien registra o atiende |
 | Información personal › ID de usuario | Sí, obligatorio | Funcionalidad de la app, gestión de la cuenta | UID de Firebase |
 | Información personal › Otra información | Sí, obligatorio | Funcionalidad de la app | Nombre del responsable del equipo escrito en la incidencia |
-| Actividad en apps › Otro contenido generado por el usuario | Sí, obligatorio | Funcionalidad de la app | Incidencias, informes técnicos y movimientos en Firestore |
+| Actividad en apps › Otro contenido generado por el usuario | Sí, obligatorio | Funcionalidad de la app | Incidencias, informes técnicos, movimientos, solicitudes de repuesto, diccionario de fallas y sugerencias de IA en Firestore. La descripción y las notas del técnico se envían a Gemini (Firebase AI Logic) para las sugerencias (HU-14), y los datos de la pieza y del equipo, a la API de Logística (HU-11) |
+| Información personal › Otra información (directorio) | Sí, obligatorio | Funcionalidad de la app | La app envía el código del equipo a la API del directorio y recibe el nombre, el área y el anexo del responsable (HU-12) |
 | Fotos y videos | **No** | — | Las fotos de evidencia quedan solo en el celular, fuera de la copia de seguridad (HU-09) |
 | Audio › Grabaciones de voz | **No** | — | El dictado lo hace el reconocimiento de voz del celular; la app no recibe ni guarda el audio (HU-10) |
 | Datos biométricos (huella) | **No** | — | Android solo dice si la verificación fue correcta (HU-02) |
@@ -81,8 +82,9 @@ terceros con fines publicitarios.
 
 - ¿Los usuarios pueden pedir que se borren sus datos? Las cuentas las crea el área (no se registran desde la app):
   la baja se pide al jefe del área, que borra la cuenta en Firebase. Cerrar sesión borra todos los datos del celular.
-- Cuando se agregue la IA (HU-14, Firebase AI Logic) o las API de Logística y del directorio (HU-11, HU-12), esta
-  tabla se revisa en el mismo PR.
+- ¿Se comparten datos con terceros? **No.** Google (Firebase y Gemini) y MockAPI procesan los datos solo para prestar
+  el servicio a la app; en Play, los proveedores que procesan datos por encargo no cuentan como «compartir».
+- Si una HU nueva envía datos a otro servicio, esta tabla y `docs/privacidad.html` se revisan en el mismo PR.
 
 ## 4. Política de privacidad
 

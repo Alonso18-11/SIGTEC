@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Política de privacidad de SIGTEC</h1>
-  <p class="meta">Última actualización: 7 de noviembre de 2026</p>
+  <p class="meta">Última actualización: 7 de diciembre de 2026</p>
 
   <p>SIGTEC es una aplicación para Android del área de Soporte y Sistemas de Soft Corporation, desarrollada como
   proyecto del curso Desarrollo de Sistemas Móviles de la Universidad Nacional Mayor de San Marcos. Sirve para
@@ -41,8 +41,25 @@
     <tr><td>Correo institucional e identificador de la cuenta</td><td>Iniciar sesión y saber qué puede hacer cada persona (jefe, técnico o personal de sistemas).</td></tr>
     <tr><td>Nombre, área y cargo</td><td>Mostrar quién registra, asigna o atiende cada incidencia.</td></tr>
     <tr><td>Incidencias, movimientos e informes técnicos</td><td>El trabajo del área: código del equipo, descripción del problema, nombre del usuario responsable del equipo, técnico asignado, diagnóstico, solución y la fecha y hora de la confirmación del cierre.</td></tr>
+    <tr><td>Solicitudes de repuesto</td><td>Pieza pedida, motivo, incidencia y equipo, y la fecha y hora en que el técnico confirmó la solicitud.</td></tr>
+    <tr><td>Diccionario de fallas</td><td>Fallas frecuentes con su solución, para consultarlas en casos parecidos.</td></tr>
+    <tr><td>Sugerencias de la inteligencia artificial</td><td>El texto sugerido y si la persona lo aceptó, lo corrigió o lo descartó.</td></tr>
   </table>
   </div>
+
+  <h2>Inteligencia artificial</h2>
+  <p>Para sugerir la clasificación de una incidencia y redactar un borrador del informe técnico, la app envía a
+  Gemini, el modelo de inteligencia artificial de Google, a través de Firebase AI Logic: la descripción del problema,
+  las notas del técnico y lo que ya escribió en el informe. No envía fotos, audio, el correo ni la contraseña. La
+  sugerencia siempre se muestra marcada como generada por IA, y nada se guarda sin que la persona la acepte o la
+  corrija. Si el servicio no responde, la app funciona igual sin la sugerencia.</p>
+
+  <h2>Servicios de Logística y del directorio</h2>
+  <p>Para consultar piezas y registrar solicitudes de repuesto, la app envía al servicio de Logística el nombre de la
+  pieza buscada y, al pedirla, la pieza, el motivo, el código de la incidencia y el del equipo. Para completar los datos
+  del responsable de un equipo, envía al directorio del personal el código del equipo y recibe el nombre, el área y el
+  anexo del colaborador. Hoy ambos servicios son servidores de prueba (MockAPI) con la misma estructura que los
+  reales.</p>
 
   <h2>Qué datos se quedan solo en el celular</h2>
   <ul>
@@ -62,13 +79,14 @@
     audio; solo recibe el texto, y ese texto se guarda únicamente si la persona guarda el formulario.</li>
     <li><strong>Huella o bloqueo de pantalla:</strong> para desbloquear la app y confirmar cierres. Android solo le
     dice a la app si la verificación fue correcta; la app no recibe ni guarda ningún dato biométrico.</li>
-    <li><strong>Notificaciones:</strong> para avisar al técnico de una incidencia nueva asignada. Los avisos los genera
-    el propio celular.</li>
+    <li><strong>Notificaciones:</strong> para avisar al técnico de una incidencia nueva asignada y al jefe de los casos
+    demorados y del resumen del día. Los avisos los genera el propio celular.</li>
   </ul>
 
   <h2>Con quién se comparten</h2>
   <p>Con nadie fuera del área. No hay publicidad, no se venden datos y no se usan para perfiles comerciales. Google
-  procesa los datos como proveedor de Firebase, según sus propias condiciones.</p>
+  procesa los datos como proveedor de Firebase y de Gemini, y MockAPI como servidor de los servicios de prueba, cada uno
+  según sus propias condiciones y solo para prestar el servicio.</p>
 
   <h2>Cuánto tiempo se guardan y cómo borrarlos</h2>
   <p>Los datos del servidor se conservan mientras la cuenta exista, porque forman el historial de los equipos. Las
