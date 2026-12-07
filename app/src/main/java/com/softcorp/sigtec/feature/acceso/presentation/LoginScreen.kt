@@ -6,11 +6,6 @@ import com.softcorp.sigtec.core.ui.components.CabeceraHero
 import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.statusBarsPadding
 import android.content.res.Configuration
-import android.widget.Toast
-import androidx.compose.foundation.Image
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import com.softcorp.sigtec.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
@@ -64,7 +59,6 @@ private val AnchoMaximoFormulario = 420.dp
 fun LoginRoute(vm: LoginViewModel = hiltViewModel()) {
     val estado by vm.estado.collectAsStateWithLifecycle()
     val verificador = rememberVerificadorBiometrico()
-    val contexto = LocalContext.current
 
     val pedirHuella = {
         verificador.verificar(
@@ -92,11 +86,7 @@ fun LoginRoute(vm: LoginViewModel = hiltViewModel()) {
         alIngresar = vm::ingresar,
         alIngresarConHuella = pedirHuella,
         alConfirmarIngreso = vm::alConfirmarIngreso,
-        alCancelarIngreso = vm::alCancelarIngreso,
-        // Fachada: el botón de Google solo avisa; el ingreso real sigue siendo con correo (HU-01)
-        alIngresarConGoogle = {
-            Toast.makeText(contexto, "El ingreso con Google estará disponible pronto.", Toast.LENGTH_SHORT).show()
-        }
+        alCancelarIngreso = vm::alCancelarIngreso
     )
 }
 
@@ -109,8 +99,7 @@ fun LoginScreen(
     alIngresar: () -> Unit,
     alIngresarConHuella: () -> Unit,
     alConfirmarIngreso: () -> Unit,
-    alCancelarIngreso: () -> Unit,
-    alIngresarConGoogle: () -> Unit = {}
+    alCancelarIngreso: () -> Unit
 ) {
     val foco = LocalFocusManager.current
     val enviar = { foco.clearFocus(); alIngresar() }
@@ -266,19 +255,6 @@ fun LoginScreen(
                     .fillMaxWidth()
                     .padding(top = Espaciado.s)
             )
-            Spacer(Modifier.height(Espaciado.m))
-
-            // ---------- Google (solo fachada: no inicia sesión) ----------
-            BotonSecundario(
-                onClick = alIngresarConGoogle,
-                enabled = !estado.cargando,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                // Image y no Icon: Icon pintaría la «G» de un solo color
-                Image(painterResource(R.drawable.ic_logo_google), contentDescription = null)
-                Spacer(Modifier.width(Espaciado.s))
-                Text("Continuar con Google")
-            }
 
             // Otra persona frente al celular bloqueado: entra con su propia cuenta,
             // sin tocar la sesión ni la huella del dueño
